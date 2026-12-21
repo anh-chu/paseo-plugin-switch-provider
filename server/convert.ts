@@ -154,6 +154,8 @@ export async function switchAgentSession(
     `You are continuing the session of agent ${agentId} ("${snapshot.title ?? "untitled"}"), which ran on ${snapshot.provider}.`,
     `Its full transcript, including tool calls and results, is in ${path}. Read the whole file before you act, then continue where that agent stopped.`,
   ].join("\n");
-  const created = await paseo.agents.create({ cwd, config: { provider: `${provider}/${modelId}` }, prompt });
+  const created = snapshot.workspaceId
+    ? await paseo.workspaces.ref(snapshot.workspaceId).agents.create({ config: { provider: `${provider}/${modelId}` }, prompt })
+    : await paseo.agents.create({ cwd, config: { provider: `${provider}/${modelId}` }, prompt });
   return { agentId: created.id, method: "transcript" as const };
 }
