@@ -1,6 +1,6 @@
 {
   "name": "paseo-plugin-switch-provider",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Continue a Paseo agent session on another provider and model, compacting large histories with links to a saved transcript.",
   "author": "anh-chu",
   "license": "MIT",
